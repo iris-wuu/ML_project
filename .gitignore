@@ -1,6 +1,5 @@
-# Data and outputs (regenerate from scripts)
+# Raw data and large outputs (regenerate from scripts); data/processed/ is committed (decision 0001)
 data/raw/*
-data/processed/*
 !data/**/.gitkeep
 results/**/*.parquet
 results/**/*.pkl

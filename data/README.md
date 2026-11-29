@@ -1,9 +1,12 @@
 # Data
 
-This folder is empty on GitHub on purpose: the data is rebuilt from the scripts, never committed
-(`.gitignore` keeps only the `.gitkeep` files). Rebuilding takes about a minute.
+`processed/` is committed: you can load it directly (e.g. `pd.read_parquet("data/processed/exposures.parquet")`).
+`raw/` is not (195 MB, public on Zenodo); download it only to rebuild `processed/`.
 
-## Fill it
+**If you change the data code**, rebuild and commit `processed/` in the same pull request, so the files always
+match the code.
+
+## Rebuild it
 
 From the repo root:
 
