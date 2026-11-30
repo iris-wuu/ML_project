@@ -17,7 +17,7 @@ One installable package `src/kuairand_policy/` with one subpackage per stage (`d
 exploration only. Raw data is gitignored (re-downloaded by `scripts/download_data.sh`); the processed data in
 `data/processed/` (12 MB parquet, plus 76 MB of CSV copies in `data/processed/csv/` for spreadsheets,
 exposures split by train/val/test to stay under GitHub's 50 MB warning) is committed so teammates can use it
-without rebuilding.
+without rebuilding. The reward predictions in `data/scores/` (17 MB) are committed for the same reason.
 
 ## Alternatives compared
 

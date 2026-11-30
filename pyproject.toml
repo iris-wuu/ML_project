@@ -4,9 +4,11 @@ version = "0.1.0"
 description = "Causal reward estimation and robust constrained policy trees for short-video recommendation (KuaiRand)"
 requires-python = ">=3.11"
 dependencies = [
+    "lightgbm",
     "numpy",
     "pandas",
     "pyarrow",
+    "scikit-learn",
     "scipy",
 ]
 
