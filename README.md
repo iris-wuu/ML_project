@@ -53,3 +53,14 @@ pytest
 | `propensity.csv` | group (11) | share of training exposures |
 
 Choices and evidence: decisions 0002-0005.
+
+## Estimate rewards
+
+```bash
+python scripts/estimate_rewards.py   # ~100 s; writes data/scores/ and results/tables/reward_*.csv
+```
+
+`data/scores/predictions_{train,val,test}.parquet` hold the outcome-model predictions m_a(x) for every
+exposure, outcome and group (`m_engage_<group>`, `m_watch_<group>`, `m_hate_<group>`; train also has `fold`).
+Build DM / IPW / DR scores from them with `kuairand_policy.estimation.rewards.scores`. Choices and evidence:
+decision 0006.
