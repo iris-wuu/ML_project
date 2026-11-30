@@ -1,6 +1,8 @@
 # Data
 
 `processed/` is committed: you can load it directly (e.g. `pd.read_parquet("data/processed/exposures.parquet")`).
+The same tables are also in `processed/csv/` for reading in a spreadsheet; code should use the parquet files
+(smaller, faster, keeps column types).
 `raw/` is not (195 MB, public on Zenodo); download it only to rebuild `processed/`.
 
 **If you change the data code**, rebuild and commit `processed/` in the same pull request, so the files always
@@ -36,6 +38,8 @@ python scripts/prepare_data.py   # data/processed/ (12 MB) and results/tables/da
 | `users.parquet` | user (27,285) | features X (static + `hist_*` history, `has_history`), `split` |
 | `videos.parquet` | video (7,583) | `category`, `group` |
 | `propensity.csv` | group (11) | share of training exposures in that group |
+| `csv/exposures_{train,val,test}.csv` | exposure, one file per split | same as `exposures.parquet` (42 + 14 + 14 MB) |
+| `csv/users.csv`, `csv/videos.csv` | user, video | same as the parquet files (6 MB, 0.2 MB) |
 
 27,000 of the 27,285 users have exposures after filtering (tab 1, categorized videos). Splits: train 701,456
 exposures / 16,185 users, val 235,308 / 5,400, test 239,242 / 5,415.

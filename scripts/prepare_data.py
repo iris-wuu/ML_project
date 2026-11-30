@@ -31,6 +31,15 @@ users.to_parquet(out / "users.parquet", index=False)
 exposures.to_parquet(out / "exposures.parquet", index=False)
 prop.to_csv(out / "propensity.csv", index=False)
 
+# CSV copies for reading in a spreadsheet or on GitHub; code reads the parquet files.
+# Exposures are written one file per split to keep each under GitHub's 50 MB warning size.
+csv = out / "csv"
+csv.mkdir(exist_ok=True)
+videos.to_csv(csv / "videos.csv", index=False)
+users.to_csv(csv / "users.csv", index=False)
+for name, part in exposures.groupby("split"):
+    part.to_csv(csv / f"exposures_{name}.csv", index=False)
+
 # Evidence for the decision records: coverage per group and split.
 Path("results/tables").mkdir(parents=True, exist_ok=True)
 coverage(exposures).to_csv("results/tables/data_coverage.csv", index=False)
