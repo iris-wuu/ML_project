@@ -13,6 +13,8 @@ _Last updated: 2026-11-30_
 
 - Reward estimation: `scripts/estimate_rewards.py`, `src/kuairand_policy/estimation/rewards.py`, tests. Cross-fitted LightGBM outcome models, DM / IPW / DR scores, user-bootstrap weights; predictions in `data/scores/` (ADR 0006).
 
+- Policy optimization: `scripts/optimize_policies.py`, `src/kuairand_policy/policy/`, tests. Depth-2 trees over 24 splits, LP leaf shares, nominal / robust / DM variants and benchmarks; 46 policies in `results/policies/`, values in `results/tables/policy_values.csv` (ADR 0007). Robust meets the watch constraint on val in 6/10 settings vs 2/16 nominal; hate constraint fails on val for all.
+
 ## In progress
 
 - _(none)_
@@ -20,10 +22,11 @@ _Last updated: 2026-11-30_
 ## Next
 
 - Agree on the revisions (robust constraints over bootstrap / cross-fit reward tables; held-out trade-off curves and constraint-satisfaction rates as the deliverable).
-- Policy optimization: LP for leaf shares given a tree, pi^W, constrained engagement tree (plain and robust), benchmarks, depth-2 tree search.
+- Validation selection: choose rho, B, depth and a tau definition (absolute vs relative to baseline) on val; then test evaluation (trade-off curves, constraint-satisfaction rates, benchmark table, tree plot, time-split check).
 
 ## Blockers / open questions
 
-- Robust constraints: all B bootstrap tables, K cross-fit folds, or a lower confidence bound? (both bootstrap weights and fold ids are available)
-- Long view is maximized by comedy for every row, so pi^W without a share cap rho is "always comedy": decide rho.
+- Robust constraints use bootstrap tables (ADR 0007); folds remain an option.
+- rho = 0.5 is provisional and binds in almost every leaf: choose on val.
+- Hate: val has more hate than train, so absolute tau fails out of sample; use tau relative to baseline or report as exploratory?
 - Widen engagement (add profile visits) to double events? Add a quick-skip negative signal?

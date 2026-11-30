@@ -13,6 +13,7 @@ Rewrite an ADR to its current state rather than appending updates. If a decision
 | [0004](0004-outcomes.md) | Outcome definitions | accepted |
 | [0005](0005-features-splits-propensity.md) | User features, splits and propensity | accepted |
 | [0006](0006-reward-estimation.md) | Reward estimation | accepted |
+| [0007](0007-policy-optimization.md) | Policy optimization | accepted |
 
 ## Template
 

@@ -1,0 +1,89 @@
+{
+  "groups": [
+    "anime",
+    "comedy",
+    "dance",
+    "film_tv",
+    "food",
+    "games",
+    "knowledge_news",
+    "lifestyle",
+    "music",
+    "short_drama",
+    "sports"
+  ],
+  "tree": {
+    "root": 8,
+    "left": 12,
+    "right": null
+  },
+  "splits": {
+    "8": {
+      "name": "engaged before",
+      "feature": "hist_engage_rate",
+      "op": ">",
+      "value": 0
+    },
+    "12": {
+      "name": "hist_watch_rate > 0.467",
+      "feature": "hist_watch_rate",
+      "op": ">",
+      "value": 0.467
+    }
+  },
+  "leaves": [
+    {
+      "condition": "NOT engaged before AND hist_watch_rate > 0.467",
+      "probs": {
+        "anime": 0.0,
+        "comedy": 0.5,
+        "dance": 0.0,
+        "film_tv": 0.0,
+        "food": 0.0,
+        "games": 0.0,
+        "knowledge_news": 0.0,
+        "lifestyle": 0.280538,
+        "music": 0.0,
+        "short_drama": 0.219462,
+        "sports": 0.0
+      }
+    },
+    {
+      "condition": "NOT engaged before AND NOT hist_watch_rate > 0.467",
+      "probs": {
+        "anime": 0.0,
+        "comedy": 0.5,
+        "dance": 0.0,
+        "film_tv": 0.0,
+        "food": 0.0,
+        "games": 0.0,
+        "knowledge_news": 0.0,
+        "lifestyle": 0.5,
+        "music": 0.0,
+        "short_drama": 0.0,
+        "sports": 0.0
+      }
+    },
+    {
+      "condition": "engaged before",
+      "probs": {
+        "anime": 0.0,
+        "comedy": 0.5,
+        "dance": 0.0,
+        "film_tv": 0.0,
+        "food": 0.0,
+        "games": 0.0,
+        "knowledge_news": 0.0,
+        "lifestyle": 0.5,
+        "music": 0.0,
+        "short_drama": 0.0,
+        "sports": 0.0
+      }
+    }
+  ],
+  "info": {
+    "kind": "dm",
+    "delta": 0.1,
+    "tau": 0.0009
+  }
+}
