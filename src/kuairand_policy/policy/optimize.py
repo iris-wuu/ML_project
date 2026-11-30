@@ -186,7 +186,7 @@ class Policy:
         used = {i for i in (self.tree.root, self.tree.left, self.tree.right) if i is not None}
         data = dict(groups=self.groups, tree=dict(root=self.tree.root, left=self.tree.left, right=self.tree.right),
                     splits={str(i): self.splits[i].to_dict() for i in sorted(used)},
-                    leaves=[dict(condition=c, probs={g: round(float(p), 6) for g, p in zip(self.groups, row)})
+                    leaves=[dict(condition=c, probs={g: max(0.0, round(float(p), 6)) for g, p in zip(self.groups, row)})
                             for c, row in zip(self.describe(), self.probs)],
                     info=self.info)
         with open(path, "w") as f:

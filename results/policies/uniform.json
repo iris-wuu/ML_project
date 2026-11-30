@@ -1,0 +1,42 @@
+{
+  "groups": [
+    "anime",
+    "comedy",
+    "dance",
+    "film_tv",
+    "food",
+    "games",
+    "knowledge_news",
+    "lifestyle",
+    "music",
+    "short_drama",
+    "sports"
+  ],
+  "tree": {
+    "root": null,
+    "left": null,
+    "right": null
+  },
+  "splits": {},
+  "leaves": [
+    {
+      "condition": "all users",
+      "probs": {
+        "anime": 0.090909,
+        "comedy": 0.090909,
+        "dance": 0.090909,
+        "film_tv": 0.090909,
+        "food": 0.090909,
+        "games": 0.090909,
+        "knowledge_news": 0.090909,
+        "lifestyle": 0.090909,
+        "music": 0.090909,
+        "short_drama": 0.090909,
+        "sports": 0.090909
+      }
+    }
+  ],
+  "info": {
+    "kind": "benchmark"
+  }
+}

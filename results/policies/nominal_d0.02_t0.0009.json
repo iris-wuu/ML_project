@@ -1,0 +1,116 @@
+{
+  "groups": [
+    "anime",
+    "comedy",
+    "dance",
+    "film_tv",
+    "food",
+    "games",
+    "knowledge_news",
+    "lifestyle",
+    "music",
+    "short_drama",
+    "sports"
+  ],
+  "tree": {
+    "root": 16,
+    "left": 2,
+    "right": 15
+  },
+  "splits": {
+    "2": {
+      "name": "follows > 100",
+      "feature": "follow_user_num_range",
+      "op": "in",
+      "value": [
+        "(100,150]",
+        "(150,250]",
+        "(250,500]",
+        "500+"
+      ]
+    },
+    "15": {
+      "name": "watched dance before",
+      "feature": "hist_share_dance",
+      "op": ">",
+      "value": 0
+    },
+    "16": {
+      "name": "film_tv share > 0.164",
+      "feature": "hist_share_film_tv",
+      "op": ">",
+      "value": 0.164
+    }
+  },
+  "leaves": [
+    {
+      "condition": "NOT film_tv share > 0.164 AND follows > 100",
+      "probs": {
+        "anime": 0.0,
+        "comedy": 0.5,
+        "dance": 0.0,
+        "film_tv": 0.0,
+        "food": 0.0,
+        "games": 0.0,
+        "knowledge_news": 0.0,
+        "lifestyle": 0.0,
+        "music": 0.0,
+        "short_drama": 0.5,
+        "sports": 0.0
+      }
+    },
+    {
+      "condition": "NOT film_tv share > 0.164 AND NOT follows > 100",
+      "probs": {
+        "anime": 0.0,
+        "comedy": 0.5,
+        "dance": 0.0,
+        "film_tv": 0.0,
+        "food": 0.5,
+        "games": 0.0,
+        "knowledge_news": 0.0,
+        "lifestyle": 0.0,
+        "music": 0.0,
+        "short_drama": 0.0,
+        "sports": 0.0
+      }
+    },
+    {
+      "condition": "film_tv share > 0.164 AND watched dance before",
+      "probs": {
+        "anime": 0.0,
+        "comedy": 0.372527,
+        "dance": 0.0,
+        "film_tv": 0.5,
+        "food": 0.0,
+        "games": 0.0,
+        "knowledge_news": 0.0,
+        "lifestyle": 0.0,
+        "music": 0.0,
+        "short_drama": 0.127473,
+        "sports": 0.0
+      }
+    },
+    {
+      "condition": "film_tv share > 0.164 AND NOT watched dance before",
+      "probs": {
+        "anime": 0.0,
+        "comedy": 0.5,
+        "dance": 0.0,
+        "film_tv": 0.5,
+        "food": 0.0,
+        "games": 0.0,
+        "knowledge_news": 0.0,
+        "lifestyle": 0.0,
+        "music": 0.0,
+        "short_drama": 0.0,
+        "sports": 0.0
+      }
+    }
+  ],
+  "info": {
+    "kind": "nominal",
+    "delta": 0.02,
+    "tau": 0.0009
+  }
+}

@@ -64,3 +64,12 @@ python scripts/estimate_rewards.py   # ~100 s; writes data/scores/ and results/t
 exposure, outcome and group (`m_engage_<group>`, `m_watch_<group>`, `m_hate_<group>`; train also has `fold`).
 Build DM / IPW / DR scores from them with `kuairand_policy.estimation.rewards.scores`. Choices and evidence:
 decision 0006.
+
+## Optimize policies
+
+```bash
+python scripts/optimize_policies.py   # ~17 min for the full delta x tau grid; writes results/policies/ and results/tables/policy_values.csv
+```
+
+Each `results/policies/<name>.json` has the tree, the readable condition of each leaf and its category
+probabilities. Load one with `kuairand_policy.policy.optimize.Policy.from_json`. Choices and evidence: decision 0007.

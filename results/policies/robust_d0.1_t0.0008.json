@@ -1,0 +1,111 @@
+{
+  "groups": [
+    "anime",
+    "comedy",
+    "dance",
+    "film_tv",
+    "food",
+    "games",
+    "knowledge_news",
+    "lifestyle",
+    "music",
+    "short_drama",
+    "sports"
+  ],
+  "tree": {
+    "root": 18,
+    "left": 16,
+    "right": 23
+  },
+  "splits": {
+    "16": {
+      "name": "film_tv share > 0.164",
+      "feature": "hist_share_film_tv",
+      "op": ">",
+      "value": 0.164
+    },
+    "18": {
+      "name": "watched games before",
+      "feature": "hist_share_games",
+      "op": ">",
+      "value": 0
+    },
+    "23": {
+      "name": "watched sports before",
+      "feature": "hist_share_sports",
+      "op": ">",
+      "value": 0
+    }
+  },
+  "leaves": [
+    {
+      "condition": "NOT watched games before AND film_tv share > 0.164",
+      "probs": {
+        "anime": 0.0,
+        "comedy": 0.178278,
+        "dance": 0.0,
+        "film_tv": 0.5,
+        "food": 0.0,
+        "games": 0.0,
+        "knowledge_news": 0.0,
+        "lifestyle": 0.0,
+        "music": 0.0,
+        "short_drama": 0.321722,
+        "sports": 0.0
+      }
+    },
+    {
+      "condition": "NOT watched games before AND NOT film_tv share > 0.164",
+      "probs": {
+        "anime": 0.0,
+        "comedy": 0.5,
+        "dance": 0.0,
+        "film_tv": 0.0,
+        "food": 0.5,
+        "games": 0.0,
+        "knowledge_news": 0.0,
+        "lifestyle": 0.0,
+        "music": 0.0,
+        "short_drama": 0.0,
+        "sports": 0.0
+      }
+    },
+    {
+      "condition": "watched games before AND watched sports before",
+      "probs": {
+        "anime": 0.0,
+        "comedy": 0.290294,
+        "dance": 0.0,
+        "film_tv": 0.0,
+        "food": 0.0,
+        "games": 0.209706,
+        "knowledge_news": 0.0,
+        "lifestyle": 0.0,
+        "music": 0.0,
+        "short_drama": 0.0,
+        "sports": 0.5
+      }
+    },
+    {
+      "condition": "watched games before AND NOT watched sports before",
+      "probs": {
+        "anime": 0.0,
+        "comedy": 0.5,
+        "dance": 0.0,
+        "film_tv": 0.0,
+        "food": 0.0,
+        "games": 0.0,
+        "knowledge_news": 0.0,
+        "lifestyle": 0.058352,
+        "music": 0.0,
+        "short_drama": 0.441648,
+        "sports": 0.0
+      }
+    }
+  ],
+  "info": {
+    "kind": "robust",
+    "delta": 0.1,
+    "tau": 0.0008
+  }
+}
