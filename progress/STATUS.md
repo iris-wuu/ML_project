@@ -2,14 +2,14 @@
 
 Current state of the project. Rewrite to the current state; change only the lines your work touches.
 
-_Last updated: 2026-11-29_
+_Last updated: 2026-11-30_
 
 ## Done
 
 - Agent guide (`CLAUDE.md`), status file, ADR template.
 - Repo layout (ADR 0001) and proposed revisions after instructor feedback (`reports/proposal/revisions.md`).
 - Use the full random-exposure data, no video subsample (ADR 0002).
-- Data construction: `scripts/download_data.sh`, `scripts/prepare_data.py`, `src/kuairand_policy/data/build.py`, tests, `data/README.md`. Processed data committed in `data/processed/`. 1,176,006 exposures, 27,000 users, 7,525 videos, 11 groups, 60/20/20 user split (ADRs 0003-0005).
+- Data construction: `scripts/download_data.sh`, `scripts/prepare_data.py`, `src/kuairand_policy/data/build.py`, tests, `data/README.md`. Processed data committed in `data/processed/` (parquet for code, CSV copies in `csv/`). 1,176,006 exposures, 27,000 users, 7,525 videos, 11 groups, 60/20/20 user split (ADRs 0003-0005).
 
 ## In progress
 
